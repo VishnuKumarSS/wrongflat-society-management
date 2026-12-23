@@ -6,7 +6,6 @@ from SC import settings
 
 @shared_task
 def send_otp_task(email, user_otp):
-    print('dfdfdfd', email, user_otp)
     mess = f"Hello {email}, \n Your OTP is {user_otp} \n Thank You"
     send_mail(
         "OTP to verify registration for society management application.",

@@ -153,6 +153,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # here user_login is appname and Account is model.
 AUTH_USER_MODEL = 'user_login.Account'
+LOGIN_URL = 'user_login:login'
 # it overrides the default behavior of the builtin user object.
 # and here we are telling django that we are authenticating the users with the custom one which we built.
 

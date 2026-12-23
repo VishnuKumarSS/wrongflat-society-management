@@ -11,7 +11,7 @@ from django.contrib.auth import authenticate, login
 from django.shortcuts import render, redirect
 from django.core.mail import send_mail
 from django.contrib import messages
-import random
+import secrets
 from django.conf import settings
 from .models import Account, News, BuyRent, Visitors
 from .task import send_otp_task
@@ -209,6 +209,16 @@ def resident_view(request):
     return render(request, 'resident.html', {'resident': usr})
 
 
+def send_code(request, email):
+    """Emails a new code and remembers it for the page where it is typed in."""
+    user_otp = 1000 + secrets.randbelow(9000)
+    request.session['email'] = email
+    request.session['otp'] = user_otp
+    request.session['otp_tries'] = 0
+    send_otp_task(email, user_otp)
+    # send_otp_task.delay(email, user_otp)
+
+
 def registration_view(request):
     context = {}
     form = RegistrationForm(request.POST)
@@ -246,14 +256,7 @@ def registration_view(request):
             user.save()
 
             # print(user)
-            user_otp = random.randint(1000, 9999)
-
-            request.session['email'] = email
-            request.session['otp'] = user_otp
-
-            print('Email and OTP: ', email, user_otp)
-            send_otp_task(email, user_otp)
-            # send_otp_task.delay(email, user_otp)
+            send_code(request, user.email)
             # pdb.set_trace()
 
             # mess= f"Hello {user.email}, \n Your OTP is {user_otp} \n Thank You"
@@ -297,8 +300,15 @@ def otp_view(request):
             user.save()
 
             # usr.save()
+            del request.session['otp']  # a code works once
+            messages.success(request, 'Your account is verified. Log in.')
             return redirect('user_login:login')
         else:
+            request.session['otp_tries'] = request.session.get('otp_tries', 0) + 1
+            if request.session['otp_tries'] >= 5:
+                del request.session['otp']
+                messages.error(request, 'Too many wrong codes. Log in to get a new one.')
+                return redirect('user_login:login')
             messages.error(
                 request, "That code is wrong. Check the email we sent you and try again.")
         return render(request, 'otp.html', {'error': {"Password doesn't match"}})
@@ -317,6 +327,11 @@ def login_view(request):
 
             user = authenticate(email=email, password=password)
             if user:
+                # Admins are made on the command line or in the admin, so they have no code to enter.
+                if not (user.is_verified or user.is_admin or user.is_superuser):
+                    send_code(request, user.email)
+                    messages.error(request, 'Verify your email first. We sent you a new code.')
+                    return redirect('user_login:otp')
                 # here wer are allowing the user to login.
                 login(request, user)
                 return redirect('user_login:user_dashboard')
