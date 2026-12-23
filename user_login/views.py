@@ -19,10 +19,14 @@ from .task import send_otp_task
 
 @login_required(login_url='/user_login/login/')
 def newsadd(request):
+    if not request.user.is_admin:
+        messages.error(request, 'Only admins can add news.')
+        return redirect('user_login:user_dashboard')
     form = NewsForm()
     if request.method == 'POST':
         form = NewsForm(request.POST)
         if form.is_valid():
+            form.instance.author = request.user  # not whoever the form names
             form.save()
             return redirect('/user_login/user_dashboard/')
     context = {
@@ -199,6 +203,7 @@ def thanksview(request):
     return render(request, 'thanks.html')
 
 
+@login_required(login_url='/user_login/login/')
 def resident_view(request):
     usr = sorted(Account.objects.all(), key=lambda user: (as_number(user.tower_no), as_number(user.flat_no)))
     return render(request, 'resident.html', {'resident': usr})
