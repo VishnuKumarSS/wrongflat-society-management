@@ -275,13 +275,16 @@ def registration_view(request):
 
 def otp_view(request):
     # OTP = send_otp(request.session['email'])
-    OTP = request.session['otp']
+    OTP = request.session.get('otp')
+    if OTP is None:
+        messages.error(request, 'Register first, then enter the code we email you.')
+        return redirect('user_login:register')
     if request.method == "POST":
 
         # po = Status.objects.latest('id')
         # email = request.session['email']
         # pdb.set_trace()
-        if OTP == int(request.POST['otp']):
+        if str(OTP) == request.POST.get('otp', '').strip():
             user = Account.objects.get(email=request.session['email'])
             # usr = Account.objects.all()
             user.is_verified = True
@@ -292,7 +295,7 @@ def otp_view(request):
             return redirect('user_login:login')
         else:
             messages.error(
-                request, "OTP does not match. recheck or click to resend otp")
+                request, "That code is wrong. Check the email we sent you and try again.")
         return render(request, 'otp.html', {'error': {"Password doesn't match"}})
     return render(request, 'otp.html')
 

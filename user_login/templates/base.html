@@ -6,7 +6,7 @@
     <meta name="google" content="notranslate">
     <title>{% block title %}Society Management{% endblock %} | WrongFlat</title>
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@1&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@1&display=swap">
     <link rel="icon" type="image/svg+xml" href="{% static 'user_login/logo-small.svg' %}">
     <link rel="stylesheet" href="{% static 'user_login/app.css' %}">
 </head>
@@ -31,5 +31,7 @@
     {% endwith %}
     {% for message in messages %}<p class="message" role="alert">{{ message }}</p>{% endfor %}
     {% block content %}{% endblock %}
+    {# Down here so the page still shows if the font server is slow. #}
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@1&display=swap">
 </body>
 </html>
