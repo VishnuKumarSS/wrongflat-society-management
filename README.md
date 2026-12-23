@@ -1,4 +1,12 @@
 # WrongFlat
+
+<a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/wrongflat.png" alt="WrongFlat: the society dashboard with your flat among numbered doors, news and visitors"></a>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/wrongflat-2.png" width="49%" alt="WrongFlat: the residents, grouped by tower"></a>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/wrongflat-3.png" width="49%" alt="WrongFlat: the Rent a flat form, with a door showing the flat type"></a>
+</p>
+
 🏘️ A web app for society management, facilitating house sales/rentals, featuring a news carousel, complaint submission, and direct contact with the manager. New users receive a Gmail OTP for registration verification.
 
 ## 🚀 Features
