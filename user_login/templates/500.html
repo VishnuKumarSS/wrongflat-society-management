@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Something went wrong{% endblock %}
+
+{% block content %}
+<main class="visit red">
+    <div class="porch">
+        <div>
+            <h1>Something went wrong</h1>
+            <p>This one is on us, not you.</p>
+        </div>
+        <div class="door" id="door" aria-hidden="true">500</div>
+    </div>
+    <div class="answer">
+        <p>Go back and try again in a minute.</p>
+        <a class="button" href="{% url 'user_login:dashboard' %}">Back to the dashboard</a>
+    </div>
+</main>
+{% endblock %}

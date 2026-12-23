@@ -1,20 +1,18 @@
 {% extends 'base.html' %}
-{% block title %}Thanks{% endblock %}
+{% block title %}Thank you{% endblock %}
+
 {% block content %}
-<center>
-<br>
-<div class="shadow-lg p-4 mb-auto bg-body" 
-            style='
-                width: 600px;  
-                margin-top:50px; 
-                height:250px;
-                {% comment %} border: 1px solid ; {% endcomment %}
-                border-radius:2rem;
-                '>
-<br>
-<h1 style="font-weight:bold;">THANK YOU</h1>
-<br>
-
-Our Team will CONTACT You Soon.
-
+<main class="visit">
+    <div class="porch">
+        <div>
+            <h1>Thank you</h1>
+            <p>We have your request.</p>
+        </div>
+        <div class="door" id="door" aria-hidden="true">OK</div>
+    </div>
+    <div class="answer">
+        <p>Our team will contact you soon.</p>
+        <a class="button" href="{% url 'user_login:dashboard' %}">Back to the dashboard</a>
+    </div>
+</main>
 {% endblock %}

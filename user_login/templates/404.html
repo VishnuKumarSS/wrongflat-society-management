@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+<main class="visit">
+    <div class="porch">
+        <div>
+            <h1>Page not found</h1>
+            <p>Nobody lives at this address.</p>
+        </div>
+        <div class="door" id="door" aria-hidden="true">404</div>
+    </div>
+    <div class="answer">
+        <p>The link may be old, or the address may have a typo.</p>
+        <a class="button" href="{% url 'user_login:dashboard' %}">Back to the dashboard</a>
+    </div>
+</main>
+{% endblock %}

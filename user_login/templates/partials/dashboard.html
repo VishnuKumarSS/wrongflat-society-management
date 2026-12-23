@@ -1,0 +1,85 @@
+<header class="hall">
+    <div>
+        {% if user.is_authenticated %}
+        <h1>Hi, {{ user.username }}</h1>
+        <p class="address">{% if user.flat_no %}Tower {{ user.tower_no }}, flat {{ user.flat_no }}{% else %}Welcome back{% endif %}</p>
+        {% else %}
+        <h1>Find the right flat</h1>
+        <p class="address">1, 2 and 3 BHK flats in the society</p>
+        {% endif %}
+        <div class="flats">
+            <a class="button" href="{% url 'user_login:buy_flat' %}">Buy a flat</a>
+            <a class="button light" href="{% url 'user_login:rent_flat' %}">Rent a flat</a>
+        </div>
+    </div>
+    <div class="floors" aria-hidden="true">
+        {% for number in doors %}<span class="door{% if number|stringformat:'d' == user.flat_no %} mine{% endif %}{% if number > 999 %} long{% endif %}">{{ number }}</span>{% endfor %}
+    </div>
+</header>
+
+<div class="today">
+    <section class="news">
+        <div class="head">
+            <h2>News</h2>
+            {% if user.is_admin %}<a href="{% url 'user_login:news_add' %}">Add news</a>{% endif %}
+        </div>
+        <ul>
+            {% for item in news %}
+            <li><b>{{ item.title }}</b><p>{{ item.content|capfirst|truncatechars:155 }}</p></li>
+            {% empty %}
+            <li><p>Nothing new right now.</p></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    {% if user.is_authenticated %}
+    <section class="visitors">
+        <div class="head">
+            <h2>Recent visitors</h2>
+            <a href="{% url 'user_login:visitors_add' %}">Add</a>
+        </div>
+        <ul>
+            {% for person in visitor %}
+            <li><b>{{ person.name }}</b><span>{{ person.email }}</span></li>
+            {% empty %}
+            <li><span>No visitors yet.</span></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    <section class="help">
+        <h2>Need help?</h2>
+        <a href="{% url 'user_login:complaint_add' %}"><b>Complaint</b>Something is wrong</a>
+        <a href="{% url 'user_login:suggestion_add' %}"><b>Suggestion</b>Something could be better</a>
+    </section>
+</div>
+
+<div class="services">
+    <section>
+        <h2>Facilities</h2>
+        <ul><li>Pool</li><li>Gym</li><li>Creche</li></ul>
+    </section>
+    {% if user.is_authenticated %}
+    <section>
+        <h2>Payments</h2>
+        <ul><li>Society charges</li><li>Utility payment</li><li>Rent payment</li></ul>
+    </section>
+    {% endif %}
+    <section>
+        <h2>Home services</h2>
+        <ul><li>AC service</li><li>Pest control</li><li>Home service</li><li>Groceries</li></ul>
+    </section>
+    <section>
+        <h2>Other services</h2>
+        <ul>
+            {% if user.is_authenticated %}<li><a href="{% url 'user_login:resident_list' %}">Resident list</a></li>{% endif %}
+            <li>Emergency number</li><li>Daily help</li><li>Documents</li><li>Communication</li>
+        </ul>
+    </section>
+</div>
+
+<footer>
+    <span>WrongFlat, society management</span>
+    <span>Contact: 1234567890</span>
+</footer>

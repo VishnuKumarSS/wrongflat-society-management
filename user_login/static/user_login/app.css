@@ -1,0 +1,805 @@
+@font-face {
+  font-family: Heming;
+  src: url("fonts/heming-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* One hue, 80. The soft red and green are only for complaints, errors and suggestions. */
+:root {
+  --tint: oklch(0.95 0.034 80);
+  --rule: oklch(0.875 0.05 80);
+  --hatch: oklch(0.8 0.075 80);
+  --name: oklch(0.66 0.13 80);
+  --icon: oklch(0.84 0.14 80);
+  --icon-light: oklch(0.89 0.105 80);
+  --ink: #1f1f23;
+  --soft: oklch(0.47 0.045 80);
+  --coral: oklch(0.83 0.09 25);
+  --coral-tint: oklch(0.95 0.026 25);
+  --mint: oklch(0.89 0.075 155);
+  --mint-tint: oklch(0.955 0.03 155);
+  /* The two thin lines down the page, and where the content starts inside them. */
+  --edge: max(20px, 50% - 600px);
+  --side: max(44px, 50% - 576px);
+  --bar: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1.5 "Rethink Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  position: absolute;
+  inset: 0 var(--edge);
+  border: solid var(--rule);
+  border-width: 0 1px;
+  /* Dark outlines stay on top where they cross. */
+  mix-blend-mode: darken;
+  pointer-events: none;
+  content: "";
+}
+h1,
+h2,
+p,
+ul,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+ul {
+  list-style: none;
+}
+h1 {
+  font: 500 clamp(32px, 4.1vw, 46px) / 1.1 Heming, "Rethink Sans", sans-serif;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The main button of a page is the only one with a shadow. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--icon);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.button:hover {
+  background: var(--icon-light);
+}
+.button:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+.button.light {
+  background: #fff;
+  box-shadow: none;
+}
+.button.light:hover {
+  background: var(--tint);
+}
+.button.light:active {
+  transform: none;
+}
+
+/* Top bar */
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  height: var(--bar);
+  padding: 0 var(--side);
+  border-bottom: 2px solid var(--ink);
+  background: #fff;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: auto;
+  color: var(--name);
+  font-size: 27px;
+  text-decoration: none;
+}
+.brand img {
+  flex: none;
+}
+.name {
+  font-family: Heming, "Rethink Sans", sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.name .w {
+  display: inline-block;
+  margin-right: 0.205em;
+  font-weight: 430;
+  transform: scaleX(1.32);
+  transform-origin: 0 0;
+}
+.bar a:not(.brand) {
+  display: flex;
+  align-items: center;
+  padding-top: 4px;
+  border-bottom: 4px solid transparent;
+  color: var(--soft);
+  font-weight: 500;
+  text-decoration: none;
+}
+.bar a:not(.brand):focus-visible {
+  outline-offset: 0;
+}
+.bar a:not(.brand):hover {
+  color: var(--ink);
+}
+.bar a.here:not(.brand) {
+  border-color: var(--icon);
+  color: var(--ink);
+}
+
+.message {
+  padding: 12px var(--side);
+  border-bottom: 2px solid var(--ink);
+  background: var(--coral);
+  font-weight: 500;
+}
+
+/* A front door with its number on it */
+.door {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: var(--icon);
+  font: 550 20px/1.3 Heming, "Rethink Sans", sans-serif;
+  letter-spacing: -0.02em;
+}
+.door::after {
+  position: absolute;
+  top: 56%;
+  right: 11%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+.door.mine {
+  background: var(--ink);
+  color: var(--icon);
+}
+/* Four and five digit numbers */
+.floors .door.long,
+.tower .door.long {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Dashboard */
+.hall {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto;
+  align-items: end;
+  gap: 40px;
+  padding: 0 var(--side);
+  border-bottom: 2px solid var(--ink);
+  background: var(--tint);
+  overflow: clip;
+}
+.hall > div:first-child {
+  align-self: center;
+  padding: 30px 0;
+}
+.hall .address {
+  margin: 8px 0 22px;
+  font-size: 18px;
+}
+.hall .flats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.floors {
+  display: grid;
+  grid-template-columns: repeat(6, 64px);
+  gap: 0 14px;
+  padding-top: 22px;
+}
+.floors .door {
+  height: 90px;
+  margin-top: 14px;
+  padding-top: 10px;
+}
+/* The upper floor stands on a line that runs out to the edge of the page. */
+.floors .door:nth-child(-n + 6)::before {
+  position: absolute;
+  inset: 100% -16px auto -2px;
+  height: 2px;
+  background: var(--ink);
+  content: "";
+}
+.floors .door:nth-child(6)::before {
+  right: -100vw;
+}
+
+.today {
+  display: grid;
+  grid-template-columns: 1.2fr 1.15fr 0.85fr;
+  padding: 0 var(--side);
+}
+.today:not(:has(.visitors)) {
+  grid-template-columns: 1.9fr 1fr;
+}
+.today > section {
+  padding: 26px 26px 44px;
+}
+.today > section + section {
+  border-left: 1px solid var(--rule);
+}
+.today > section:first-child {
+  padding-left: 0;
+}
+.today > section:last-child {
+  padding-right: 0;
+}
+.today h2,
+.services h2 {
+  margin-bottom: 14px;
+}
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.head a {
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+.today li {
+  padding: 11px 0;
+  border-top: 1px solid var(--rule);
+}
+.today li b {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.today li p,
+.today li span {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.visitors li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 14px;
+}
+.help {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.help h2 {
+  margin-bottom: 2px;
+}
+.help a {
+  display: block;
+  padding: 12px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--coral-tint);
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.help a:hover {
+  background: var(--coral);
+}
+.help a + a {
+  background: var(--mint-tint);
+}
+.help a + a:hover {
+  background: var(--mint);
+}
+.help b {
+  display: block;
+  font-weight: 600;
+}
+
+.services {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  padding: 0 var(--side);
+  border-top: 1px solid var(--rule);
+  background: var(--tint);
+}
+.services section {
+  padding: 30px 24px 40px;
+}
+.services section:first-child {
+  padding-left: 0;
+}
+.services section + section {
+  border-left: 1px solid var(--rule);
+}
+.services li {
+  padding: 3px 0;
+}
+.services a {
+  text-underline-offset: 3px;
+}
+footer {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 38px var(--side) 24px;
+  border-top: 2px solid var(--ink);
+  background: #fff;
+}
+/* The hatched strip under the building */
+footer::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px);
+  content: "";
+}
+
+/* Residents, floor by floor */
+.residents {
+  padding-bottom: 56px;
+}
+.residents header {
+  padding: 28px var(--side) 26px;
+  background: var(--tint);
+}
+.residents h1 span {
+  color: var(--soft);
+}
+.none {
+  padding: 28px var(--side);
+  border-top: 2px solid var(--ink);
+}
+.tower {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  padding: 0 var(--side);
+  border-top: 2px solid var(--ink);
+}
+.tower:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+.tower h2 {
+  padding-top: 20px;
+  font-size: 24px;
+}
+.tower ul {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+.tower li {
+  display: grid;
+  grid-template-columns: 50px 1fr 1.5fr 120px;
+  align-items: end;
+  gap: 18px;
+  padding-top: 11px;
+}
+.tower li + li {
+  border-top: 1px solid var(--rule);
+}
+.tower li > span:not(.door),
+.tower li > b {
+  padding-bottom: 13px;
+  overflow-wrap: anywhere;
+}
+.tower li > b {
+  font-weight: 600;
+}
+.tower li > span:not(.door) {
+  color: var(--soft);
+}
+.tower li > span:last-child {
+  text-align: right;
+}
+.tower .door {
+  height: 54px;
+  padding-top: 4px;
+  font-size: 18px;
+}
+
+/* Forms: the door on the left, the questions on the right */
+.visit {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.72fr) 1fr;
+  min-height: calc(100vh - var(--bar));
+}
+.message + .visit {
+  min-height: calc(100vh - var(--bar) - 50px);
+}
+.visit .porch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px 32px 0 max(44px, 50vw - 576px);
+  border-right: 2px solid var(--ink);
+  background: var(--tint);
+}
+.porch p {
+  max-width: 30ch;
+  margin-top: 12px;
+  font-size: 17px;
+}
+.porch .door {
+  position: sticky;
+  bottom: 0;
+  width: 160px;
+  height: 236px;
+  padding: 30px 8px 0;
+  border-width: 3px;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  font-size: 46px;
+  line-height: 1;
+}
+/* The hatched shade beside the door */
+.porch .door::before {
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: calc(100% + 3px);
+  width: 22px;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px);
+  content: "";
+}
+.porch .door.words {
+  font-size: 32px;
+  letter-spacing: 0;
+  text-align: center;
+}
+.porch .sign {
+  position: sticky;
+  bottom: 40px;
+  display: block;
+  margin-bottom: 40px;
+}
+.red .porch {
+  background: var(--coral-tint);
+}
+.red .porch .door {
+  background: var(--coral);
+}
+.red .porch .door::before {
+  --hatch: var(--coral);
+}
+.green .porch {
+  background: var(--mint-tint);
+}
+.green .porch .door {
+  background: var(--mint);
+}
+.green .porch .door::before {
+  --hatch: oklch(0.8 0.075 155);
+}
+
+.visit form,
+.visit .answer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 18px 20px;
+  max-width: 724px;
+  padding: 32px 44px 40px 32px;
+}
+.visit .answer {
+  gap: 16px;
+}
+.visit form > .full,
+.visit .answer > * {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.visit form > .full:not(.button) {
+  justify-self: stretch;
+}
+.visit form.narrow {
+  grid-template-columns: 1fr;
+  max-width: 460px;
+}
+.visit form > a {
+  justify-self: start;
+  text-underline-offset: 3px;
+}
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.field label,
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+legend {
+  margin-bottom: 6px;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+.field textarea {
+  height: 132px;
+  padding: 10px 14px;
+  resize: vertical;
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--icon);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.problem {
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--coral-tint);
+}
+
+/* A row of choices that share one frame */
+.choices {
+  display: flex;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.choices label {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 8px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.choices label + label {
+  border-left: 1px solid var(--ink);
+}
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choices label:hover {
+  background: var(--tint);
+}
+.choices label:has(:checked) {
+  background: var(--icon);
+  font-weight: 600;
+}
+.choices label:has(:focus-visible) {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+@media (max-width: 900px) {
+  .hall {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hall > div:first-child {
+    padding-bottom: 12px;
+  }
+  .floors {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 10px;
+    padding-top: 0;
+  }
+  .floors .door:nth-child(-n + 6)::before {
+    right: -12px;
+  }
+  .floors .door:nth-child(6)::before {
+    right: -100vw;
+  }
+  .today {
+    grid-template-columns: 1fr 1fr;
+  }
+  .today:has(.visitors) > .news {
+    grid-column: 1 / -1;
+    padding-right: 0;
+    padding-bottom: 26px;
+  }
+  .today > .visitors {
+    padding-left: 0;
+  }
+  .today > .news + .visitors {
+    border-left: 0;
+  }
+  .services {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
+  }
+  .services section:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .services section:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .services section:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --side: 18px;
+  }
+  body::before {
+    display: none;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 0 20px;
+    height: auto;
+    padding-top: 12px;
+  }
+  .brand {
+    width: 100%;
+  }
+  .bar a:not(.brand) {
+    height: 46px;
+  }
+  .floors .door {
+    height: 74px;
+    font-size: 17px;
+  }
+  .today,
+  .today:not(:has(.visitors)) {
+    grid-template-columns: 1fr;
+  }
+  .today > section,
+  .today:has(.visitors) > .news {
+    padding: 24px 0 28px;
+  }
+  .today > section + section {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+  .services section {
+    padding: 24px 12px 26px;
+  }
+  .tower {
+    grid-template-columns: 1fr;
+  }
+  .tower ul {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .tower li {
+    grid-template-columns: 46px 1fr;
+    gap: 0 14px;
+    align-items: start;
+    padding: 0;
+  }
+  .tower .door {
+    grid-row: span 3;
+    align-self: end;
+    height: 74px;
+    padding-top: 8px;
+  }
+  .tower li > span:not(.door),
+  .tower li > b {
+    grid-column: 2;
+    padding: 0;
+  }
+  .tower li > b {
+    padding-top: 12px;
+  }
+  .tower li > span:last-child {
+    padding-bottom: 12px;
+    text-align: left;
+  }
+  .visit,
+  .message + .visit {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .visit .porch {
+    flex-direction: row;
+    align-items: end;
+    gap: 16px;
+    padding: 24px 18px 0;
+    border-right: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .porch > div:first-child {
+    padding-bottom: 24px;
+  }
+  .porch .door {
+    position: relative;
+    flex: none;
+    width: 88px;
+    height: 128px;
+    margin-right: 14px;
+    padding: 18px 4px 0;
+    font-size: 28px;
+  }
+  .porch .door::before {
+    top: 14px;
+    width: 14px;
+  }
+  .porch .door.words {
+    font-size: 19px;
+  }
+  .porch .sign {
+    position: static;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 24px;
+  }
+  .visit form,
+  .visit .answer {
+    grid-template-columns: 1fr;
+    padding: 24px 18px 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

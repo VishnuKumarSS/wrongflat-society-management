@@ -1,0 +1,20 @@
+{% include "partials/field.html" with name="first_name" label="First name" maxlength=100 %}
+{% include "partials/field.html" with name="last_name" label="Last name" maxlength=100 %}
+{% include "partials/field.html" with name="email" label="Email" type="email" maxlength=50 %}
+{% include "partials/field.html" with name="username" label="Username" maxlength=200 %}
+<fieldset>
+    <legend>Flat type</legend>
+    <div class="choices">
+        <label><input type="radio" name="flat_type" value="1" data-door="1" checked>1 BHK</label>
+        <label><input type="radio" name="flat_type" value="2" data-door="2">2 BHK</label>
+        <label><input type="radio" name="flat_type" value="3" data-door="3">3 BHK</label>
+    </div>
+</fieldset>
+<fieldset>
+    <legend>Furnished</legend>
+    <div class="choices">
+        <label><input type="radio" name="furnished" value="0" checked>No</label>
+        <label><input type="radio" name="furnished" value="1">Yes</label>
+    </div>
+</fieldset>
+{% include "partials/field.html" with name="mobile_no" label="Mobile number" type="number" max=10000000000 %}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="0 0 152 152">
+  <!-- Icon: door-open from Lucide, ISC licence -->
+  <rect x="8" y="8" width="144" height="144" rx="24" fill="#1f1f23"/>
+  <rect width="144" height="144" rx="24" fill="#1f1f23"/>
+  <rect x="7" y="7" width="130" height="130" rx="17" fill="#fac053"/>
+  <g transform="translate(28 28) scale(3.6667)" fill="none" stroke="#1f1f23" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21H2"/><path d="M10 3H7a2 2 0 0 0-2 2v16"/><path d="M14 12h.01"/><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z"/><path d="M22 21h-3"/></g>
+</svg>

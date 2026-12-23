@@ -1,4 +1,4 @@
-# Society-Management-Application
+# WrongFlat
 🏘️ A web app for society management, facilitating house sales/rentals, featuring a news carousel, complaint submission, and direct contact with the manager. New users receive a Gmail OTP for registration verification.
 
 ## 🚀 Features
@@ -23,7 +23,7 @@
 ## ⚙️ Installation
 ```bash
 # Clone the repository to your local machine.
-git clone https://github.com/VishnuKumarSS/Society-Management-Application.git
+git clone https://github.com/VishnuKumarSS/wrongflat-society-management.git
 ```
 **Create & Activate the Virtual Environment:**
 ```bash

@@ -1,46 +1,19 @@
 {% extends 'base.html' %}
+{% block title %}Verify OTP{% endblock %}
 
-{% block title %} Verify OTP {% endblock %}
-
-
-{% block css %}
 {% block content %}
-<center>
-    <br>
-    <div class="shadow-lg p-4 mb-auto bg-body" 
-                style='
-                    width: 600px;  
-                    margin-top:50px; 
-                    height:420px;
-                    {% comment %} border: 1px solid ; {% endcomment %}
-                    border-radius:2rem;
-                    '>
-    <br>
-    <h1 style="font-weight:bold;">Verify OTP</h1>
-    <br>
-
-    <div class="form-group" style="background:#ffd381; border-radius:2rem; padding:0.5rem;">
-
-<form action='{% url "user_login:otp" %}' method="POST">
-     {% csrf_token %}
-   <div class="mt-3 container-mt-4">
-            {% comment %} <label for="otp" class="form-label" >Enter OTP</label> {% endcomment %}
-            <br>
-            <input type="password" class="form-control" placeholder="Enter your OTP here" style="width:80%; border-radius:2rem;" id="otp" name="otp">
-
-<br>
-
-<button type="submit" class="btn btn-warning" style='border: 3px #000000 solid; border-radius:2rem; background:#fff'>Verify OTP</button>
-</form>
-
-   </div>
-   <br>
-   
-   </center>
-   <br>
+<main class="visit">
+    <div class="porch">
+        <div>
+            <h1>Check your email</h1>
+            <p>We sent you a code. Enter it to verify your account.</p>
+        </div>
+        <div class="door" id="door" aria-hidden="true">****</div>
     </div>
-<br>
-
-
-{% endblock %}
+    <form method="POST" class="narrow">
+        {% csrf_token %}
+        {% include "partials/field.html" with name="otp" label="Code" type="password" autocomplete="one-time-code" %}
+        <button class="button full">Verify</button>
+    </form>
+</main>
 {% endblock %}

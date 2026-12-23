@@ -36,6 +36,9 @@ ALLOWED_HOSTS = ["0.0.0.0", "127.0.0.1", "127.0.0.0", 'localhost']
 
 # Application definition
 INSTALLED_APPS = [
+    # First, so its password pages are used instead of the admin's.
+    'user_login',
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -45,8 +48,6 @@ INSTALLED_APPS = [
 
     'django_celery_beat',
     'django_celery_results',
-
-    'user_login',
 ]
 
 MIDDLEWARE = [

@@ -102,15 +102,27 @@ def suggestion_add(request):
 #     template_name = 'user_login:news_delete.html'
 #     success_url = reverse_lazy('user_login:dashboard')# it asked to provide a success url, so...
 
+def as_number(text):
+    """Tower and flat numbers are stored as text. Anything that isn't a number sorts first."""
+    return int(text) if text.isdigit() else 0
+
+
+def doors_near(flat_no=''):
+    """The twelve flat numbers drawn on the dashboard, always including the user's own."""
+    first = (max(as_number(flat_no), 1) - 1) // 12 * 12 + 1
+    return range(first, first + 12)
+
+
 def dashboard_view(request):
     obj = News.objects.filter(status=1).order_by('-created_on')[:10]
-    return render(request, 'dashboard.html', {'news': obj})
+    return render(request, 'dashboard.html', {'news': obj, 'doors': doors_near()})
 
 
 def user_dashboard_view(request):
     obj = News.objects.filter(status=1).order_by('-created_on')[:10]
     visitor = Visitors.objects.filter().order_by('-date_joined')[:4]
-    return render(request, 'user_dashboard.html', {'news': obj, 'visitor': visitor})
+    doors = doors_near(getattr(request.user, 'flat_no', ''))
+    return render(request, 'user_dashboard.html', {'news': obj, 'visitor': visitor, 'doors': doors})
 
 
 def buyview(request):
@@ -188,7 +200,7 @@ def thanksview(request):
 
 
 def resident_view(request):
-    usr = Account.objects.filter().order_by('-date_joined')
+    usr = sorted(Account.objects.all(), key=lambda user: (as_number(user.tower_no), as_number(user.flat_no)))
     return render(request, 'resident.html', {'resident': usr})
 
 

@@ -1,0 +1,4 @@
+<div class="field {{ class }}">
+    <label for="id_{{ name }}">{{ label }}</label>
+    <input type="{{ type|default:'text' }}" name="{{ name }}" id="id_{{ name }}" required{% if value %} value="{{ value }}"{% endif %}{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}{% if max %} max="{{ max }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}>
+</div>
