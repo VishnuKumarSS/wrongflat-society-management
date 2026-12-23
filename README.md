@@ -85,6 +85,14 @@ $ source venv/bin/activate
 $ pip install -r requirements.txt
 ```
 ## Run the application:
+**Create the .env file:**
+```bash
+$ cp .env.example .env
+
+# Make a secret key, and paste it into .env as SECRET_KEY. Fill in the database and email details too.
+$ python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+**Start it:**
 ```bash
 # Create and Apply migrations
 $ python manage.py makemigrations

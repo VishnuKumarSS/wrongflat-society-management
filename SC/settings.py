@@ -28,8 +28,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Off unless .env turns it on. Only for your own computer: debug pages show code and settings.
+DEBUG = os.environ.get('DEBUG', '').lower() in ('true', '1')
 
 ALLOWED_HOSTS = ["0.0.0.0", "127.0.0.1", "127.0.0.0", 'localhost']
 
@@ -172,7 +172,7 @@ CELERY_BROKER_URL = os.environ.get(
 CELERY_RESULT_BACKEND = os.environ.get(
     'CELERY_BROKER', "redis://127.0.0.1:6379")
 CELERY_ACCEPT_CONTENT = os.environ.get(
-    'CELERY_ACCEPT_CONTENT')
+    'CELERY_ACCEPT_CONTENT', 'json').split(',')
 CELERY_RESULT_SERIALIZER = os.environ.get(
     'CELERY_RESULT_SERIALIZER')
 CELERY_TASK_SERIALIZER = os.environ.get(
