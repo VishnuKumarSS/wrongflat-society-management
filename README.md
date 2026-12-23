@@ -17,6 +17,43 @@
 - Application forms to buy and rent flats
 - Complaint feature and Contact support
 
+## 🖼️ Screenshots
+
+Sign in, and register:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/sign-in.png" width="49%" alt="WrongFlat: the log in page with the door logo beside the email and password fields"></a>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/register.png" width="49%" alt="WrongFlat: the register form, with a door that shows your flat number"></a>
+</p>
+
+Dashboard, and residents:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/dashboard.png" width="49%" alt="WrongFlat: the dashboard with numbered doors, news, recent visitors and help links"></a>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/residents.png" width="49%" alt="WrongFlat: the resident list, grouped by tower with a door for each flat"></a>
+</p>
+
+Buy a flat, and rent a flat:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/buy-a-flat.png" width="49%" alt="WrongFlat: the buy a flat form, with a door showing the flat type"></a>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/rent-a-flat.png" width="49%" alt="WrongFlat: the rent a flat form, with flat type, members and facilities"></a>
+</p>
+
+Add a visitor, and add news:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/add-visitor.png" width="49%" alt="WrongFlat: the form to add a visitor"></a>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/add-news.png" width="49%" alt="WrongFlat: the add news form, with publish and draft options"></a>
+</p>
+
+Complaint, and suggestion:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/complaint.png" width="49%" alt="WrongFlat: the complaint form, in soft red"></a>
+  <a href="https://github.com/VishnuKumarSS/wrongflat-society-management"><img src="docs/images/screens/suggestion.png" width="49%" alt="WrongFlat: the suggestion form, in soft green"></a>
+</p>
+
 ## 📚 What I've learned
 - Focused a lot on learning Django framework
 - Learnt the containerization using Docker

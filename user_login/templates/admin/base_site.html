@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | WrongFlat{% endblock %}
+
+{# The site has one light theme, so the admin has no dark one. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="icon" type="image/svg+xml" href="{% static 'user_login/logo-small.svg' %}">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@1&display=swap">
+{% endblock %}
+
+{% block responsive %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'user_login/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}" aria-label="WrongFlat">
+    <img src="{% static 'user_login/logo-small.svg' %}" alt="" width="34" height="34">
+    {% include "partials/name.html" %}
+</a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
